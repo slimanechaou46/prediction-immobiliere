@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Prédiction immobilière</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <h1>Estimation du prix d'une maison</h1>
+
+    <form action="/predire" method="POST">
+
+        <label>Surface (m²) :</label>
+        <input type="number" name="surface" required>
+
+        <label>Nombre de chambres :</label>
+        <input type="number" name="chambres" required>
+
+        <button type="submit">Estimer le prix</button>
+
+    </form>
+    {% if erreur %}
+       <h2>{{ erreur }}</h2>
+    {% endif %}
+    {% if prediction %}
+        <h2>Prix estimé : {{ prediction }} €</h2>
+    {% endif %}
+
+</body>
+</html>
