@@ -2,30 +2,120 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Prédiction immobilière</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction immobilière| </title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-    <h1>Estimation du prix d'une maison</h1>
 
-    <form action="/predire" method="POST">
+    <header class="navbar">
+        <div class="logo">Immo<span>Predict.</span></div>
 
-        <label>Surface (m²) :</label>
-        <input type="number" name="surface" required>
+    </header>
 
-        <label>Nombre de chambres :</label>
-        <input type="number" name="chambres" required>
+    <main class="container">
 
-        <button type="submit">Estimer le prix</button>
+        <section class="hero">
 
-    </form>
-    {% if erreur %}
-       <h2>{{ erreur }}</h2>
-    {% endif %}
-    {% if prediction %}
-        <h2>Prix estimé : {{ prediction }} €</h2>
-    {% endif %}
+            <h1>Découvrez la valeur<br>de votre <span>bien immobilier.</span></h1>
+
+            <p>
+                Une estimation immobilière simplifiée grâce au Machine Learning.
+                Renseignez les caractéristiques de votre maison et obtenez une estimation.
+            </p>
+        </section>
+
+        <section class="estimation-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>Estimer mon bien</h2>
+                    <p>Renseignez les informations de votre propriété.</p>
+                </div>
+                <div class="house-icon">⌂</div>
+            </div>
+
+            <form action="/predire" method="POST">
+
+                <div class="input-group">
+                    <label for="surface">Surface habitable</label>
+                    <div class="input-wrapper">
+                        <input
+                            type="number"
+                            id="surface"
+                            name="surface"
+                            placeholder="Ex : 120"
+                            min="1"
+                            required
+                        >
+                        <span>m²</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="chambres">Nombre de chambres</label>
+                    <div class="input-wrapper">
+                        <input
+                            type="number"
+                            id="chambres"
+                            name="chambres"
+                            placeholder="Ex : 3"
+                            min="1"
+                            required
+                        >
+                        <span>chambres</span>
+                    </div>
+                </div>
+
+                <button type="submit">
+                    Estimer mon bien <span>→</span>
+                </button>
+
+            </form>
+
+            {% if erreur %}
+                <div class="error-box">
+                    {{ erreur }}
+                </div>
+            {% endif %}
+
+            {% if prediction %}
+                <div class="result-box">
+                    <p>ESTIMATION DE VOTRE BIEN</p>
+                    <h2>{{ prediction }} €</h2>
+                    <span>Prix estimé par notre modèle prédictif</span>
+                </div>
+            {% endif %}
+
+            <div class="card-footer">
+                <span>🔒</span> Estimation basée sur les caractéristiques renseignées
+            </div>
+
+        </section>
+
+        <section class="features">
+            <div>
+                <strong>Machine Learning</strong>
+                <span>Modèle prédictif</span>
+            </div>
+
+            <div>
+                <strong>Python</strong>
+                <span>Technologie utilisée</span>
+            </div>
+
+            <div>
+                <strong>Estimation</strong>
+                <span>Résultat instantané</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 ImmoPredict — Projet de Machine Learning
+    </footer>
 
 </body>
 </html>
